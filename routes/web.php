@@ -11,6 +11,7 @@ Route::get('/', fn () => redirect()->route('dashboard'));
 /*
 |--------------------------------------------------------------------------
 | Autentikasi (U-01 Registrasi & Login, A-01 Login Admin)
+| Satu halaman login untuk semua peran; setelah masuk diarahkan sesuai peran.
 |--------------------------------------------------------------------------
 */
 Route::middleware('guest')->group(function () {
@@ -18,8 +19,8 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])->name('login.proses');
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->name('register.proses');
-    Route::get('/admin/login', [AuthController::class, 'showAdminLogin'])->name('admin.login');
-    Route::post('/admin/login', [AuthController::class, 'adminLogin'])->name('admin.login.proses');
+    // Login sudah satu pintu; alamat lama /admin/login diarahkan ke /login
+    Route::redirect('/admin/login', '/login');
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');

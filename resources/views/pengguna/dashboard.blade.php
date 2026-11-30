@@ -2,6 +2,12 @@
 @section('title', 'Dashboard Pengguna')
 
 @section('content')
+    @if (! $kelompok->alamat || ! $kelompok->tahun_berdiri || ! $kelompok->kontak)
+        <div class="callout callout-warning d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+            <div><strong>Lengkapi profil kelompok Anda.</strong> Alamat sekretariat, tahun berdiri, dan kontak belum diisi.</div>
+            <a href="{{ route('pengguna.profil.edit') }}" class="btn btn-sm btn-warning">Lengkapi sekarang</a>
+        </div>
+    @endif
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
         <div>
             <h2 class="h4 mb-0">{{ $kelompok->nama_kelompok }}</h2>

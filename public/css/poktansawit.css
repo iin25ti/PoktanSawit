@@ -1,0 +1,39 @@
+/*
+ * PoktanSawit — penyesuaian kecil di atas AdminLTE 4.
+ * Aksen hijau untuk nuansa perkebunan sawit; sisanya mengikuti gaya bawaan AdminLTE.
+ */
+:root {
+    --ps-hijau: #2f6f44;
+    --ps-hijau-tua: #245636;
+}
+
+/* Sidebar hijau tua */
+.app-sidebar { --lte-sidebar-bg: #1f3d2a; background-color: #1f3d2a !important; }
+.sidebar-brand { border-bottom-color: rgba(255, 255, 255, .1) !important; }
+.sidebar-menu .nav-link.active { background-color: var(--ps-hijau) !important; color: #fff !important; }
+.brand-ikon { display: inline-flex; align-items: center; justify-content: center; width: 33px; height: 33px;
+    border-radius: 50%; background: var(--ps-hijau); color: #fff; font-size: 1.1rem; max-height: none !important; }
+
+/* Avatar inisial di navbar */
+.avatar-inisial { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px;
+    border-radius: 50%; background: var(--ps-hijau); color: #fff; font-weight: 600; font-size: .85rem; }
+.avatar-besar { width: 80px; height: 80px; font-size: 2rem; border: 3px solid rgba(255, 255, 255, .4); }
+
+/* Tombol utama memakai hijau */
+.btn-success, .btn-primary { --bs-btn-bg: var(--ps-hijau); --bs-btn-border-color: var(--ps-hijau);
+    --bs-btn-hover-bg: var(--ps-hijau-tua); --bs-btn-hover-border-color: var(--ps-hijau-tua);
+    --bs-btn-active-bg: var(--ps-hijau-tua); --bs-btn-active-border-color: var(--ps-hijau-tua); }
+.text-bg-success { background-color: var(--ps-hijau) !important; }
+.card-success.card-outline { border-top-color: var(--ps-hijau) !important; }
+
+/* Card & tabel (dipakai di seluruh halaman) */
+.card-ps { border-top: 3px solid var(--ps-hijau); }
+.card-ps > .card-header { font-weight: 600; }
+.table-ps { margin-bottom: 0; }
+.table-ps thead th { background: var(--bs-tertiary-bg); white-space: nowrap; font-weight: 600; }
+.table-ps td { vertical-align: middle; }
+.aksi .sep { color: var(--bs-border-color); margin: 0 .3rem; }
+.page-title { font-weight: 600; }
+
+.auth-bg { background: linear-gradient(160deg, #e3efe6 0%, #f8f9fa 60%) !important; }
+.register-box-lebar { width: 760px; max-width: 95%; }
